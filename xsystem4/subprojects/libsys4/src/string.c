@@ -140,7 +140,8 @@ struct string *integer_to_string(int n)
 
 static void number_zen2han(char *buf)
 {
-	for (int src = 0, dst = 0; buf[src];) {
+	int src = 0, dst = 0;
+	while (buf[src]) {
 		uint8_t b1 = buf[src];
 		if (SJIS_2BYTE(b1)) {
 			uint8_t b2 = buf[src+1];
@@ -164,6 +165,7 @@ static void number_zen2han(char *buf)
 			buf[dst++] = buf[src++];
 		}
 	}
+	buf[dst] = '\0'; // without this NUL, "１2" became "122"
 }
 
 // GBK rule: A3 B0..B9 -> '0'..'9' and 81 44 -> '.' on character boundaries;
