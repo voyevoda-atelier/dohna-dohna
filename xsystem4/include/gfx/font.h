@@ -108,6 +108,7 @@ struct text_render_metrics {
 	float space_scale_x;
 	float font_spacing;
 	float edge_spacing;
+	bool cell_advance; // v14 .fnl cell: the glyph width rounded up (text.c)
 	enum text_render_mode mode;
 	struct font_size *font_size;
 };
@@ -137,6 +138,9 @@ bool gfx_text_cn_gdi(void);
 int gfx_text_cn_edge(int size, float bold, float edge);
 int gfx_text_cn_width(int size, uint8_t lead);
 int gfx_text_cn_style_edge(struct text_style *ts);
+// The same cells with .fnl glyph widths, for v14 text in an .fnl face.
+bool gfx_text_fnl_face(unsigned face);
+bool gfx_text_fnl_cell(struct text_style *ts);
 
 void gfx_font_init(void);
 void ft_font_init(void);
@@ -178,7 +182,7 @@ float gfx_get_actual_font_size_round_down(unsigned face, float size);
 
 static inline float text_style_width(struct text_style *ts, const char *ch)
 {
-	if (gfx_text_cn_gdi())
+	if (gfx_text_cn_gdi() || gfx_text_fnl_cell(ts))
 		return (gfx_size_char(ts, ch) + 2 * gfx_text_cn_style_edge(ts)) * ts->scale_x;
 	return (gfx_size_char(ts, ch) + (ts->bold_width * 2) + ts->edge_left + ts->edge_right)
 		* ts->scale_x;

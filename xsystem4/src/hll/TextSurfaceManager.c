@@ -4,6 +4,7 @@
 #include "system4/string.h"
 #include "gfx/font.h"
 #include "hll.h"
+#include "xsystem4.h"
 
 /* GetFontWidth(Text, &Width, Type, Size, R, G, B, BoldWeight, EdgeWeight, EdgeR, EdgeG, EdgeB) -> bool
  * Measures the pixel width of the given text string with the specified font properties.
@@ -25,6 +26,25 @@ static bool TextSurfaceManager_GetFontWidth(struct string *text, int *width,
 		if (width)
 			*width = w + 2 * gfx_text_cn_edge(size, bold_weight, edge_weight);
 		return true;
+	}
+	// An .fnl face: the cell of the first character as text.c draws it
+	// (0x69b070 from 0x69c340): the .fnl width rounded up, plus 2e.
+	if (type > 255 && config.fnl_path) {
+		gfx_font_init();
+		if (gfx_text_fnl_face(type)) {
+			int w = 0;
+			if (text && text->size && size > 0) {
+				struct text_style ts = {
+					.face = type, .size = size, .bold_weight = bold_weight,
+					.scale_x = 1.0f, .space_scale_x = 1.0f,
+				};
+				text_style_set_edge_width(&ts, edge_weight);
+				w = gfx_size_char(&ts, text->text);
+			}
+			if (width)
+				*width = w + 2 * gfx_text_cn_edge(size, bold_weight, edge_weight);
+			return true;
+		}
 	}
 	if (!text || size <= 0 || text->size == 0) {
 		if (width) *width = 0;

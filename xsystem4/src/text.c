@@ -106,6 +106,32 @@ int gfx_text_cn_style_edge(struct text_style *ts)
 			text_style_edge_width(ts));
 }
 
+/*
+ * v14 text in an .fnl face is put in the same cells, with the glyph's .fnl
+ * width in place of the GDI width (dohnadohna_eng.exe 0x69b070, the branch
+ * at 0x69b111; drawn the same way by 0x69a2a0 -> 0x69a650 -> 0x69ab60):
+ *
+ *   w       = trunc(fnl width * 4 size / H), H the first face at least
+ *             4 size high (0x6991d0, 0x6993b0)
+ *   cell    = ceil(w / 4) + 2e, the glyph at x = e
+ *   advance = cell + character spacing                       (0x4fc7d0)
+ *
+ * e is gfx_text_cn_style_edge, so the 太さ that SetFont and the pactex
+ * テキスト装飾 give (bold_weight, 0.2-1 on most UI texts) adds 2 px to
+ * every character, half- and full-width alike. For the even sizes the game
+ * uses, 4 size is a face height and the face picked by fnl_font_get_size
+ * (height / 4) is the same one.
+ */
+bool gfx_text_fnl_face(unsigned face)
+{
+	return face > 255 && face - 256 < MAX_FNL_FONTS && font_fnl[face - 256];
+}
+
+bool gfx_text_fnl_cell(struct text_style *ts)
+{
+	return ain && ain->version >= 14 && gfx_text_fnl_face(ts->face);
+}
+
 static struct font *load_font(enum font_face type)
 {
 	static const char *local_font_paths[] = {
@@ -286,7 +312,9 @@ float gfx_size_char(struct text_style *ts, const char *ch)
 	if (gfx_text_cn_gdi())
 		return *ch ? gfx_text_cn_width(lroundf(ts->size), *ch) : 0;
 	struct font_size *size = text_style_font_size(ts);
-	return font_size_char(size, char_to_code(ch, size->font->charmap));
+	float w = font_size_char(size, char_to_code(ch, size->font->charmap));
+	// the .fnl cell is whole pixels, rounded up (0x69b218-0x69b230)
+	return gfx_text_fnl_cell(ts) ? ceilf(w) : w;
 }
 
 float gfx_size_char_kerning(struct text_style *ts, uint32_t code, uint32_t code_next)
@@ -306,6 +334,16 @@ float gfx_size_text(struct text_style *ts, const char *text)
 		while (*text) {
 			x += gfx_text_cn_width(size, *text) + edges;
 			text += ain_is_gb18030 ? gb18030_skip_char_bytes(text) : (SJIS_2BYTE(*text) ? 2 : 1);
+		}
+		return x;
+	}
+	if (gfx_text_fnl_cell(ts)) {
+		// the .fnl cells, without the character spacing (as below)
+		int edges = 2 * gfx_text_cn_style_edge(ts);
+		float x = 0.0f;
+		while (*text) {
+			x += gfx_size_char(ts, text) + edges;
+			text += SJIS_2BYTE(*text) && text[1] ? 2 : 1;
 		}
 		return x;
 	}
@@ -351,7 +389,8 @@ float _gfx_render_text(Texture *dst, char *msg, struct text_render_metrics *tm)
 		struct glyph *glyph = font_get_glyph(tm->font_size, code, tm->weight);
 		if (!glyph && !cn_gdi)
 			continue;
-		float width = cn_gdi ? gfx_text_cn_width(tm->font_size->size, lead) : glyph->advance;
+		float width = cn_gdi ? gfx_text_cn_width(tm->font_size->size, lead)
+			: tm->cell_advance ? ceilf(glyph->advance) : glyph->advance;
 
 		// render glyph
 		Texture *t = glyph ? &glyph->t[tm->weight] : NULL;
@@ -401,8 +440,9 @@ float gfx_render_textf(Texture *dst, float x, int y, char *msg, struct text_styl
 	struct font_size *font_size = text_style_font_size(ts);
 	float edge_width = text_style_edge_width(ts);
 
+	bool fnl_cell = gfx_text_fnl_cell(ts);
 	float edge_advance;
-	if (gfx_text_cn_gdi())
+	if (gfx_text_cn_gdi() || fnl_cell)
 		edge_advance = gfx_text_cn_style_edge(ts);
 	else
 		edge_advance = gfx_text_advance_edges ? edge_width + ceilf(ts->bold_width) : 0.f;
@@ -419,6 +459,7 @@ float gfx_render_textf(Texture *dst, float x, int y, char *msg, struct text_styl
 			.space_scale_x = ts->space_scale_x,
 			.font_spacing = ts->font_spacing,
 			.edge_spacing = edge_advance,
+			.cell_advance = fnl_cell,
 			.mode = mode,
 			.font_size = font_size,
 		};
@@ -435,6 +476,7 @@ float gfx_render_textf(Texture *dst, float x, int y, char *msg, struct text_styl
 		.space_scale_x = ts->space_scale_x,
 		.font_spacing = ts->font_spacing,
 		.edge_spacing = edge_advance,
+		.cell_advance = fnl_cell,
 		.mode = mode,
 		.font_size = font_size,
 	};
