@@ -83,7 +83,26 @@ static bool vsf_write_type(enum vsf_valuetype type)
 
 static bool vsfile_open(struct string *filename, bool read)
 {
-	char *u = gamedir_path(filename->text);
+	// The original engine keeps the .vsf files (3DConfig.vsf) in the save
+	// folder: look there first. When reading only, a file left in the game
+	// folder is still accepted.
+	char *u = savedir_path(filename->text);
+	if (read) {
+		FILE *probe = file_open_utf8(u, "rb");
+		if (probe) {
+			fclose(probe);
+		} else {
+			char *g = gamedir_path(filename->text);
+			FILE *pg = file_open_utf8(g, "rb");
+			if (pg) {
+				fclose(pg);
+				free(u);
+				u = g;
+			} else {
+				free(g);
+			}
+		}
+	}
 	if (vs_file) {
 		WARNING("VSFile is already opened");
 		fclose(vs_file);
