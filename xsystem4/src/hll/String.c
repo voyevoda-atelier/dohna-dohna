@@ -94,6 +94,38 @@ static struct page *str_spans_to_page(const struct string *src, struct str_spans
 	return result;
 }
 
+/*
+ * SJIS full-width number rule of the original EXE (dohnadohna_eng.exe: String
+ * dispatcher 0x6841a0, case 0 ToInt 0x6841ee -> 0x685ef0, case 1 ToFloat
+ * 0x684211 -> 0x685fc0, both -> 0x6857f0). On character boundaries 82 4F..82 58
+ * become '0'..'9' and 81 44 becomes '.'; every other character is copied. The
+ * result is then read with sscanf "%d" (0x7f1970) or "%f" (0x7f196c). This is
+ * the SJIS counterpart of the CN EXE's 0x686040 used by the GBK branch.
+ * Dohna Dohna depends on it: PartsHelper::GetIntFromString keeps only the
+ * digits of an event name such as "メイン／０１０１" and passes them to ToInt,
+ * and the story flag "メイン" it sets is matched against 101, 111, 121...
+ */
+static char *str_sjis_number_ascii(const struct string *s)
+{
+	char *buf = xmalloc(s->size + 1);
+	int dst = 0;
+	for (int src = 0; src < s->size; ) {
+		const uint8_t *p = (const uint8_t *)s->text + src;
+		int n = str_char_bytes(p, s->size - src);
+		if (n == 2 && p[0] == 0x82 && p[1] >= 0x4f && p[1] <= 0x58) {
+			buf[dst++] = '0' + (p[1] - 0x4f);
+		} else if (n == 2 && p[0] == 0x81 && p[1] == 0x44) {
+			buf[dst++] = '.';
+		} else {
+			memcpy(buf + dst, p, n);
+			dst += n;
+		}
+		src += n;
+	}
+	buf[dst] = '\0';
+	return buf;
+}
+
 // [0] int ToInt(ref string self)
 static int String_ToInt(struct string **self)
 {
@@ -107,7 +139,10 @@ static int String_ToInt(struct string **self)
 		free(buf);
 		return n;
 	}
-	return atoi(s->text);
+	char *buf = str_sjis_number_ascii(s);
+	int n = atoi(buf);
+	free(buf);
+	return n;
 }
 
 // [1] float ToFloat(ref string self)
@@ -123,7 +158,10 @@ static float String_ToFloat(struct string **self)
 		free(buf);
 		return f;
 	}
-	return (float)atof(s->text);
+	char *buf = str_sjis_number_ascii(s);
+	float f = (float)atof(buf);
+	free(buf);
+	return f;
 }
 
 // [2] int Length(ref string self)
