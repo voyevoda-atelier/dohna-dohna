@@ -160,7 +160,9 @@ static enum sact_keycode sdl_keytable[] = {
 	[SDL_SCANCODE_NUMLOCKCLEAR] = VK_NUMLOCK,
 	[SDL_SCANCODE_SCROLLLOCK] = VK_SCROLL,
 #ifdef __ANDROID__
-	[SDL_SCANCODE_AC_BACK] = VK_ESCAPE,
+	// The Back key acts as a right click, the game's own "back" action
+	// (closes menus, cancels Yes/No dialogs, hides the text window).
+	[SDL_SCANCODE_AC_BACK] = VK_RBUTTON,
 #endif
 };
 
