@@ -1,0 +1,21 @@
+# Local outputs of the tools: never in the repository
+/bin/
+/out/
+/shots/
+/work/
+*.dSYM/
+__pycache__/
+*.apk
+*.log
+*.raw
+# Game files and what is extracted from them
+*.afa
+*.ain
+*.qnt
+*.pcf
+*.ajp
+*.dcf
+*.fnl
+*.ogg
+*.apeg
+*.asd
