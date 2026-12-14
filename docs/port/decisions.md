@@ -67,7 +67,8 @@ repository (from "Testing icon not included" on).
 
 - **Choice**: every change was tested on an emulator set up like the inner
   screen of the author's foldable phone (2448×1848, 420 dpi, Android 17);
-  that phone only received the installed app and the game.
+  the phone received the installed app and the game afterwards, and the
+  author's own play there was not part of the tests.
 - **Why**: long automated test runs (taps, screenshots) on the phone itself
   heat it and get in the way of its owner.
 - **Consequences**: what depends on real hardware (sound output, heat,

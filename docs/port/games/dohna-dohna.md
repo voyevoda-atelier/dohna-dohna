@@ -73,7 +73,7 @@ phone (2448×1848, 420 dpi), on 28 and 29 November 2026:
 - the app going to the background and back, and a change of screen size (a
   simulated outer screen);
 - **voices**: the sound recorded by the test build was compared with the
-  game's 22,263 voice files: the 46 voices of the recorded passage were
+  game's voice files (over 22,000): the 46 voices of the recorded passage were
   found, in the order of the script, with no clicks and no invalid samples;
 - **English text**, checked offline with
   [`tools/port/text-check/`](../../../tools/port/README.md) on all 59,670
@@ -102,7 +102,7 @@ phone (2448×1848, 420 dpi), on 28 and 29 November 2026:
 - **Not verified**: the opening movie played to the end (it loads with its
   sound, Vorbis 44.1 kHz, but stopped after about a second, probably because
   of a tap sent by the test script); the "Matching" phase; anything after
-  day 4; sound on a real device; playing the game on a phone, and the load
-  and temperature there (the app and the game were installed on a foldable
-  phone, but no play session there is recorded); Android versions other
+  day 4; sound, load and temperature on a real device (the app and the game
+  were installed on a foldable phone, where the author has played since,
+  but nothing was recorded from those sessions); Android versions other
   than 17.

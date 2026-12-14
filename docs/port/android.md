@@ -123,8 +123,9 @@ Upstream's controls, except the Back key:
   emulator, run without a window, plays no sound); the recording was compared
   with the game's voice files.
 - The game and the app were then installed on that **foldable phone**
-  (Android 17, arm64). No play session on that phone is recorded, so
-  behaviour, load and temperature on a real device are **not verified**.
+  (Android 17, arm64). The author has played the game there since, but
+  nothing was recorded from those sessions, so behaviour, load and
+  temperature on a real device are **not verified**.
 
 What was tested in the game itself is listed on the
 [game's page](games/dohna-dohna.md#verified).

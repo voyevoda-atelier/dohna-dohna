@@ -6,7 +6,8 @@ game**. No APK and no game file is provided, and none will be sent on
 request.
 
 **Platforms:** Android today (tested on an emulator set up like a foldable
-phone; installed on that phone, not played there). iOS: not done.
+phone; the author also plays it on that phone, outside the recorded
+tests). iOS: not done.
 
 > **Unofficial fan project, not affiliated with or endorsed by AliceSoft or
 > Shiravune.** The game is for adults (18+). This repository contains no
@@ -82,11 +83,12 @@ The step-by-step guide, with the file list and a troubleshooting table, is
 
 | Game | Android package | Android data folder | Status |
 |---|---|---|---|
-| Dohna Dohna ~ Let's Do Bad Things Together, English edition (Shiravune, download version) | `org.github.xsystem4.dohna` | `/sdcard/DohnaDohna/` | Tested on an emulator up to day 4: story, hideout, "Hustling", city map, 3D dungeons, battles, menus, saves, collections, voices. "Matching" phase not reached; not played on a phone |
+| Dohna Dohna ~ Let's Do Bad Things Together, English edition (Shiravune, download version) | `org.github.xsystem4.dohna` | `/sdcard/DohnaDohna/` | Tested on an emulator up to day 4: story, hideout, "Hustling", city map, 3D dungeons, battles, menus, saves, collections, voices. "Matching" phase not reached. Played on a phone by the author, without recorded checks |
 
 Tested on an Android 17 arm64 emulator set up like the inner screen of a
 foldable phone (2448×1848, 420 dpi); the app and the game were then
-installed on that phone, where no play session is recorded. Details:
+installed on that phone, where the author has played since; nothing was
+recorded from those sessions. Details:
 [the game's page](docs/port/games/dohna-dohna.md#verified).
 
 ## What you need to provide
@@ -160,8 +162,9 @@ testing, which reads its images from your own copy.
 - Lists scroll with two fingers (one finger drags sliders and items).
 - The opening movie was not watched to the end; the "Matching" phase and
   everything after day 4 were not reached.
-- Behaviour, sound, load and temperature on a real phone are not verified:
-  all the testing was done on an emulator.
+- Sound, load and temperature on a real phone were not measured: the
+  recorded testing was done on an emulator. The author has played the game
+  on the phone, without notes.
 - Saves made with a build that lacks the story fix keep replaying the first
   event: start a new game.
 - Only the English download edition and the `arm64-v8a` ABI were tried.
@@ -230,7 +233,8 @@ project provides no APK and no game file, and will not send any on request.
   the game and made the decisions recorded in
   [`docs/port/decisions.md`](docs/port/decisions.md); the checks listed in
   these pages were made on an Android emulator set up like the author's
-  phone, on which the app and the game were then installed. An AI assistant
+  phone, on which the app and the game were then installed and where the
+  author has played since. An AI assistant
   did much of the investigation and wrote most of the engine changes, the
   tools and the documentation, under the author's direction.
 

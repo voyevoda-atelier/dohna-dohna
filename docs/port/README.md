@@ -34,7 +34,7 @@ few other differences from the original engine.
 
 | Game | Edition this port targets | Status |
 |---|---|---|
-| Dohna Dohna ~ Let's Do Bad Things Together ([VNDB](https://vndb.org/v27519)) | English edition by Shiravune, download version, for Windows | Tested on an emulator up to day 4 of the story ("Matching" phase not reached); installed on a foldable phone, not played there |
+| Dohna Dohna ~ Let's Do Bad Things Together ([VNDB](https://vndb.org/v27519)) | English edition by Shiravune, download version, for Windows | Tested on an emulator up to day 4 of the story ("Matching" phase not reached); installed on a foldable phone, where the author has played since, without recorded checks |
 
 **Platforms:** Android. iOS and desktop builds have not been attempted (the
 upstream engine, xsystem4, also runs on desktop systems).
@@ -65,7 +65,8 @@ Its author chose what to port, provided the game and made the decisions
 recorded in [decisions](decisions.md); the checks listed in these pages
 were made on an Android emulator set up like the inner screen of the
 author's foldable phone, on which the app and the game were then installed
-(no play session on that phone is recorded). An AI assistant did much of
+(the author has played there since; nothing was recorded from those
+sessions). An AI assistant did much of
 the investigation and wrote most of the engine changes, the tools and the
 documentation, under the author's direction. Every page says what was verified and what was not.
 
