@@ -106,6 +106,6 @@ and `/sdcard/xsystem4/DohnaDohna/` work too
 | A battle seems stuck | the active recruit is out of range: move it with the arrows |
 | `adb install` refuses to update the app | the APK was signed with a different key: uninstall first (saves are kept) |
 
-Known limits of the port (untested parts, 16:9 picture with black bars) are
-listed in the [README](../../README.md#known-limitations) and on
+Good to know before playing (16:9 picture with black bars, scrolling): see
+the [README](../../README.md#good-to-know) and
 [the game's page](games/dohna-dohna.md#known-issues-and-what-was-not-verified).

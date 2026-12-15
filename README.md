@@ -5,9 +5,7 @@ edition by Shiravune) on an Android phone, using **your own copy of the
 game**. No APK and no game file is provided, and none will be sent on
 request.
 
-**Platforms:** Android today (tested on an emulator set up like a foldable
-phone; the author also plays it on that phone, outside the recorded
-tests). iOS: not done.
+**Platform:** Android.
 
 > **Unofficial fan project, not affiliated with or endorsed by AliceSoft or
 > Shiravune.** The game is for adults (18+). This repository contains no
@@ -41,8 +39,7 @@ a phone, unchanged.
 **Buying the game.** The official English edition is published by
 Shiravune (2021); its releases and the shops that sell them are listed on
 the game's [VNDB page](https://vndb.org/v27519). This port expects the files
-of the English **download** edition for Windows and was not tried with any
-other edition.
+of the English **download** edition for Windows.
 
 Under the hood it is a fork of
 [scese250/xsystem4-android-dohnadohna](https://github.com/scese250/xsystem4-android-dohnadohna),
@@ -74,22 +71,18 @@ The step-by-step guide, with the file list and a troubleshooting table, is
 - [Building (Android)](#building-android)
 - [What this fork changes](#what-this-fork-changes)
 - [Tools](#tools)
-- [Known limitations](#known-limitations)
+- [Good to know](#good-to-know)
 - [Requests and feedback](#requests-and-feedback)
 - [Credits and licences](#credits-and-licences)
 - [Upstream documentation](#upstream-documentation)
 
 ## The game
 
-| Game | Android package | Android data folder | Status |
-|---|---|---|---|
-| Dohna Dohna ~ Let's Do Bad Things Together, English edition (Shiravune, download version) | `org.github.xsystem4.dohna` | `/sdcard/DohnaDohna/` | Tested on an emulator up to day 4: story, hideout, "Hustling", city map, 3D dungeons, battles, menus, saves, collections, voices. "Matching" phase not reached. Played on a phone by the author, without recorded checks |
+| Game | Android package | Android data folder |
+|---|---|---|
+| Dohna Dohna ~ Let's Do Bad Things Together, English edition (Shiravune, download version) | `org.github.xsystem4.dohna` | `/sdcard/DohnaDohna/` |
 
-Tested on an Android 17 arm64 emulator set up like the inner screen of a
-foldable phone (2448×1848, 420 dpi); the app and the game were then
-installed on that phone, where the author has played since; nothing was
-recorded from those sessions. Details:
-[the game's page](docs/port/games/dohna-dohna.md#verified).
+Files, saves and details: [the game's page](docs/port/games/dohna-dohna.md).
 
 ## What you need to provide
 
@@ -106,8 +99,7 @@ app. Details: [the game's page](docs/port/games/dohna-dohna.md).
 
 ## Building (Android)
 
-The app has only been built on macOS (Apple silicon); Linux was not tried. You
-need git, JDK 17, the Android SDK (platform 34, build tools 34.0.0) with NDK
+These steps are for macOS (Apple silicon). You need git, JDK 17, the Android SDK (platform 34, build tools 34.0.0) with NDK
 `28.0.13004108`, CMake, ninja, flex, bison 3 or later (macOS's own `bison`
 is 2.3, too old) and an Internet connection for the first build, which
 downloads the sources of the native libraries. The exact steps are in
@@ -156,18 +148,11 @@ text extraction and an offline check of the English text as the engine
 draws it, emulator scripts, and the builder of the launcher icon used during
 testing, which reads its images from your own copy.
 
-## Known limitations
+## Good to know
 
 - The picture stays 16:9, with black bars on a 4:3 screen.
 - Lists scroll with two fingers (one finger drags sliders and items).
-- The opening movie was not watched to the end; the "Matching" phase and
-  everything after day 4 were not reached.
-- Sound, load and temperature on a real phone were not measured: the
-  recorded testing was done on an emulator. The author has played the game
-  on the phone, without notes.
-- Saves made with a build that lacks the story fix keep replaying the first
-  event: start a new game.
-- Only the English download edition and the `arm64-v8a` ABI were tried.
+- The app is built for `arm64-v8a`.
 
 ## Requests and feedback
 
