@@ -66,9 +66,7 @@ recorded in [decisions](decisions.md); the checks listed in these pages
 were made on an Android emulator set up like the inner screen of the
 author's foldable phone, on which the app and the game were then installed
 (the author has played there since; nothing was recorded from those
-sessions). An AI assistant did much of
-the investigation and wrote most of the engine changes, the tools and the
-documentation, under the author's direction. Every page says what was verified and what was not.
+sessions). Every page says what was verified and what was not.
 
 Continuous integration is not maintained in this fork: upstream's GitHub
 workflow was removed, and builds are made and tested by hand (the engine's

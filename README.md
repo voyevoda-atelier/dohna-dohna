@@ -234,9 +234,7 @@ project provides no APK and no game file, and will not send any on request.
   [`docs/port/decisions.md`](docs/port/decisions.md); the checks listed in
   these pages were made on an Android emulator set up like the author's
   phone, on which the app and the game were then installed and where the
-  author has played since. An AI assistant
-  did much of the investigation and wrote most of the engine changes, the
-  tools and the documentation, under the author's direction.
+  author has played since. [About the author](https://voyevoda-atelier.github.io/blog/behind-the-atelier/).
 
 ## Upstream documentation
 
